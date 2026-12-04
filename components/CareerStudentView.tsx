@@ -44,6 +44,8 @@ import {
   FileCheck,
   Info,
   ShieldCheck,
+  GraduationCap,
+  Calendar,
 } from "lucide-react";
 
 /* ============================================================
@@ -551,146 +553,205 @@ export default function CareerStudentView({
   ).length;
 
   return (
-    <div className="career-student-view" style={{ animation: "fadeIn 0.25s ease-in-out" }}>
+    <div className="career-student-view" style={{ animation: "fadeIn 0.25s ease-in-out", display: "flex", flexDirection: "column", gap: "20px" }}>
       {/* ============================================================
-          TOP HEADER & NAVIGATION
+          CLASSIC HERO HEADER & ACADEMIC ELIGIBILITY BAR
       ============================================================ */}
-      <div className="panel" style={{ marginBottom: "20px" }}>
+      <div
+        style={{
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          borderRadius: "16px",
+          overflow: "hidden",
+          boxShadow: "0 1px 4px rgba(15, 23, 42, 0.04)",
+        }}
+      >
+        {/* Top Banner */}
         <div
           style={{
+            background: "linear-gradient(135deg, var(--theme-primary, #0f172a) 0%, #1e293b 100%)",
+            padding: "26px 28px",
+            color: "#ffffff",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             flexWrap: "wrap",
-            gap: "15px",
-          }}
-        >
-          <div>
-            <h1 style={{ margin: 0, fontSize: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
-              <Briefcase size={26} color="var(--theme-accent, #3b82f6)" />
-              Career & Placement Hub
-            </h1>
-            <p style={{ margin: "5px 0 0", color: "#64748b", fontSize: "14px" }}>
-              Explore campus drives, verified internships, and placement opportunities
-            </p>
-          </div>
-
-          <div style={{ display: "flex", gap: "8px" }}>
-            <button
-              className={activeTab === "opportunities" ? "primary-btn" : "secondary-btn"}
-              onClick={() => setActiveTab("opportunities")}
-              style={{ display: "flex", alignItems: "center", gap: "6px" }}
-            >
-              <Building size={16} />
-              Opportunities
-            </button>
-            <button
-              className={activeTab === "applications" ? "primary-btn" : "secondary-btn"}
-              onClick={() => setActiveTab("applications")}
-              style={{ display: "flex", alignItems: "center", gap: "6px" }}
-            >
-              <Send size={16} />
-              My Applications ({applications.length})
-            </button>
-            <button
-              className={activeTab === "profile" ? "primary-btn" : "secondary-btn"}
-              onClick={() => setActiveTab("profile")}
-              style={{ display: "flex", alignItems: "center", gap: "6px" }}
-            >
-              <User size={16} />
-              Career Profile
-            </button>
-          </div>
-        </div>
-
-        {/* Academic Eligibility Banner */}
-        <div
-          style={{
-            marginTop: "18px",
-            padding: "12px 18px",
-            background: "#f8fafc",
-            borderRadius: "12px",
-            border: "1px solid #e2e8f0",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "12px",
+            gap: "16px",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
               style={{
-                width: "40px",
-                height: "40px",
-                borderRadius: "10px",
-                background: "var(--theme-accent, #3b82f6)",
-                color: "#fff",
+                width: "46px",
+                height: "46px",
+                borderRadius: "12px",
+                background: "rgba(255, 255, 255, 0.12)",
+                border: "1px solid rgba(255, 255, 255, 0.18)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontWeight: 700,
-                fontSize: "14px",
+                flexShrink: 0,
               }}
             >
-              TIU
+              <Briefcase size={22} color="#ffffff" />
             </div>
             <div>
-              <div style={{ fontSize: "14px", fontWeight: 700, color: "#1e293b" }}>
-                {studentRecord?.name || userProfile.full_name || "Enrolled Student"}
-                {studentRecord?.student_id && (
-                  <span style={{ marginLeft: "8px", color: "#64748b", fontWeight: 500 }}>
-                    ({studentRecord.student_id})
-                  </span>
-                )}
-              </div>
-              <div style={{ fontSize: "12px", color: "#64748b" }}>
-                Attendance: <strong>{attendancePercentage}%</strong> &bull; CGPA:{" "}
-                <strong>
-                  {careerProfile.cgpa ? careerProfile.cgpa.toFixed(2) : "N/A"}
-                </strong>{" "}
-                &bull; 10th Marks:{" "}
-                <strong>
-                  {careerProfile.marks_10th != null ? `${careerProfile.marks_10th}%` : "—"}
-                </strong>{" "}
-                {careerProfile.marks_10th_verified && (
-                  <span style={{ color: "#16a34a", fontSize: "11px" }}>[Verified]</span>
-                )}
-                {" "}&bull; Active Backlogs:{" "}
-                <strong>{careerProfile.active_backlogs ?? 0}</strong>
-              </div>
+              <h1 style={{ margin: 0, fontSize: "22px", fontWeight: 800, letterSpacing: "-0.01em" }}>
+                Career &amp; Placement Hub
+              </h1>
+              <p style={{ margin: "4px 0 0", color: "rgba(255, 255, 255, 0.78)", fontSize: "13px" }}>
+                Explore campus drives, verified internships, and placement opportunities
+              </p>
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+          {/* Status Pills */}
+          <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
             <span
               style={{
-                padding: "4px 10px",
-                borderRadius: "20px",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                padding: "6px 12px",
+                borderRadius: "999px",
                 fontSize: "12px",
                 fontWeight: 600,
-                background: attendancePercentage >= 75 ? "#dcfce7" : "#fee2e2",
-                color: attendancePercentage >= 75 ? "#166534" : "#991b1b",
+                background: attendancePercentage >= 75 ? "rgba(22, 163, 74, 0.22)" : "rgba(220, 38, 38, 0.25)",
+                color: attendancePercentage >= 75 ? "#bbf7d0" : "#fecaca",
+                border: `1px solid ${attendancePercentage >= 75 ? "rgba(134, 239, 172, 0.35)" : "rgba(252, 165, 165, 0.35)"}`,
               }}
             >
-              {attendancePercentage >= 75 ? "✓ Attendance Criteria Met" : "⚠ Low Attendance (<75%)"}
+              {attendancePercentage >= 75 ? <CheckCircle size={13} /> : <AlertTriangle size={13} />}
+              {attendancePercentage >= 75 ? "Attendance Criteria Met" : "Low Attendance (<75%)"}
             </span>
             {cvVersions.length > 0 && (
               <span
                 style={{
-                  padding: "4px 10px",
-                  borderRadius: "20px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  padding: "6px 12px",
+                  borderRadius: "999px",
                   fontSize: "12px",
                   fontWeight: 600,
-                  background: "#eff6ff",
-                  color: "#1d4ed8",
+                  background: "rgba(255, 255, 255, 0.12)",
+                  color: "#e2e8f0",
+                  border: "1px solid rgba(255, 255, 255, 0.2)",
                 }}
               >
-                📄 {cvVersions.length} CV Version{cvVersions.length > 1 ? "s" : ""} Available
+                <FileText size={13} />
+                {cvVersions.length} CV Version{cvVersions.length > 1 ? "s" : ""} Ready
               </span>
             )}
           </div>
         </div>
+
+        {/* Academic Summary Strip */}
+        <div
+          style={{
+            padding: "14px 28px",
+            background: "#f8fafc",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "16px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div
+              style={{
+                width: "36px",
+                height: "36px",
+                borderRadius: "10px",
+                background: "#e2e8f0",
+                color: "#1e293b",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
+              <GraduationCap size={18} />
+            </div>
+            <div>
+              <div style={{ fontSize: "14px", fontWeight: 700, color: "#0f172a" }}>
+                {studentRecord?.name || userProfile.full_name || "Enrolled Student"}
+                {studentRecord?.student_id && (
+                  <span style={{ marginLeft: "8px", color: "#64748b", fontWeight: 500, fontSize: "13px" }}>
+                    ({studentRecord.student_id})
+                  </span>
+                )}
+              </div>
+              <div style={{ fontSize: "12px", color: "#475569", marginTop: "2px", display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
+                <span>Attendance: <strong style={{ color: "#0f172a" }}>{attendancePercentage}%</strong></span>
+                <span style={{ color: "#cbd5e1" }}>|</span>
+                <span>CGPA: <strong style={{ color: "#0f172a" }}>{careerProfile.cgpa ? careerProfile.cgpa.toFixed(2) : "N/A"}</strong></span>
+                <span style={{ color: "#cbd5e1" }}>|</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                  10th Marks: <strong style={{ color: "#0f172a" }}>{careerProfile.marks_10th != null ? `${careerProfile.marks_10th}%` : "—"}</strong>
+                  {careerProfile.marks_10th_verified && (
+                    <span title="Verified by Coordinator" style={{ display: "inline-flex", alignItems: "center" }}>
+                      <ShieldCheck size={13} color="#16a34a" />
+                    </span>
+                  )}
+                </span>
+                <span style={{ color: "#cbd5e1" }}>|</span>
+                <span>Active Backlogs: <strong style={{ color: (careerProfile.active_backlogs ?? 0) > 0 ? "#b91c1c" : "#0f172a" }}>{careerProfile.active_backlogs ?? 0}</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ============================================================
+          CLASSIC PILL TAB BAR
+      ============================================================ */}
+      <div
+        style={{
+          display: "inline-flex",
+          gap: "4px",
+          background: "#e2e8f0",
+          padding: "4px",
+          borderRadius: "12px",
+          width: "fit-content",
+          flexWrap: "wrap",
+        }}
+      >
+        {(
+          [
+            { key: "opportunities", label: "Opportunities", icon: <Building size={15} /> },
+            { key: "applications", label: `My Applications (${applications.length})`, icon: <Send size={15} /> },
+            { key: "profile", label: "Career Profile", icon: <User size={15} /> },
+          ] as const
+        ).map((tab) => {
+          const isActive = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key)}
+              style={{
+                padding: "9px 18px",
+                borderRadius: "9px",
+                border: "none",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                fontSize: "13px",
+                fontWeight: isActive ? 700 : 600,
+                transition: "all 0.15s ease",
+                background: isActive ? "#ffffff" : "transparent",
+                color: isActive ? "#0f172a" : "#475569",
+                boxShadow: isActive ? "0 1px 4px rgba(15, 23, 42, 0.08)" : "none",
+              }}
+            >
+              {tab.icon}
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* ============================================================
@@ -699,48 +760,102 @@ export default function CareerStudentView({
       {activeTab === "opportunities" && (
         <>
           {/* Quick Metrics */}
-          <div className="metrics-grid" style={{ marginBottom: "20px" }}>
-            <div className="metric-card">
-              <div className="metric-num">{opportunities.length}</div>
-              <div className="metric-label">Active Drives</div>
-            </div>
-            <div className="metric-card">
-              <div className="metric-num" style={{ color: "#16a34a" }}>
-                {
-                  opportunities.filter(
-                    (o) => oppEvaluations.get(o.id)?.status === "eligible"
-                  ).length
-                }
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "16px",
+            }}
+          >
+            {[
+              {
+                label: "Active Drives",
+                value: opportunities.length,
+                color: "#4f46e5",
+                bg: "#eef2ff",
+                icon: <Briefcase size={19} />,
+              },
+              {
+                label: "Fully Eligible",
+                value: opportunities.filter((o) => oppEvaluations.get(o.id)?.status === "eligible").length,
+                color: "#15803d",
+                bg: "#f0fdf4",
+                icon: <CheckCircle size={19} />,
+              },
+              {
+                label: "Needs Review",
+                value: opportunities.filter((o) => oppEvaluations.get(o.id)?.status === "needs_review").length,
+                color: "#b45309",
+                bg: "#fffbeb",
+                icon: <AlertTriangle size={19} />,
+              },
+              {
+                label: "Applications in Pipeline",
+                value: activeAppsCount,
+                color: "#0369a1",
+                bg: "#f0f9ff",
+                icon: <Send size={19} />,
+              },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                style={{
+                  background: "#ffffff",
+                  border: "1px solid #e2e8f0",
+                  borderRadius: "14px",
+                  padding: "18px 20px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "14px",
+                  boxShadow: "0 1px 3px rgba(15, 23, 42, 0.03)",
+                }}
+              >
+                <div
+                  style={{
+                    width: "44px",
+                    height: "44px",
+                    borderRadius: "12px",
+                    background: stat.bg,
+                    color: stat.color,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  {stat.icon}
+                </div>
+                <div>
+                  <div style={{ fontSize: "24px", fontWeight: 800, color: "#0f172a", lineHeight: 1.1 }}>
+                    {stat.value}
+                  </div>
+                  <div style={{ fontSize: "12px", color: "#64748b", fontWeight: 500, marginTop: "3px" }}>
+                    {stat.label}
+                  </div>
+                </div>
               </div>
-              <div className="metric-label">Fully Eligible</div>
-            </div>
-            <div className="metric-card">
-              <div className="metric-num" style={{ color: "#d97706" }}>
-                {
-                  opportunities.filter(
-                    (o) => oppEvaluations.get(o.id)?.status === "needs_review"
-                  ).length
-                }
-              </div>
-              <div className="metric-label">Needs Review</div>
-            </div>
-            <div className="metric-card">
-              <div className="metric-num">{activeAppsCount}</div>
-              <div className="metric-label">Applications in Pipeline</div>
-            </div>
+            ))}
           </div>
 
           {/* Search & Filters */}
-          <div className="panel" style={{ padding: "18px 24px", marginBottom: "20px" }}>
+          <div
+            style={{
+              background: "#ffffff",
+              border: "1px solid #e2e8f0",
+              borderRadius: "14px",
+              padding: "16px 20px",
+              boxShadow: "0 1px 3px rgba(15, 23, 42, 0.03)",
+            }}
+          >
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "minmax(200px, 2fr) minmax(130px, 1fr) minmax(130px, 1fr) minmax(140px, 1.2fr)",
+                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
                 gap: "12px",
                 alignItems: "center",
               }}
             >
-              <div style={{ position: "relative" }}>
+              <div style={{ position: "relative", gridColumn: "span 1" }}>
                 <Search
                   size={16}
                   style={{
@@ -753,16 +868,17 @@ export default function CareerStudentView({
                 />
                 <input
                   type="text"
-                  placeholder="Search by job title, company, or location..."
+                  placeholder="Search title, company, or location..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  style={{ paddingLeft: "36px" }}
+                  style={{ paddingLeft: "36px", height: "42px", fontSize: "13px" }}
                 />
               </div>
 
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value)}
+                style={{ height: "42px", fontSize: "13px", padding: "0 12px" }}
               >
                 <option value="all">All Employment Types</option>
                 <option value="internship">Internship</option>
@@ -774,6 +890,7 @@ export default function CareerStudentView({
               <select
                 value={filterWorkplace}
                 onChange={(e) => setFilterWorkplace(e.target.value)}
+                style={{ height: "42px", fontSize: "13px", padding: "0 12px" }}
               >
                 <option value="all">All Work Modes</option>
                 <option value="on_site">On-site</option>
@@ -784,21 +901,29 @@ export default function CareerStudentView({
               <select
                 value={filterEligibility}
                 onChange={(e) => setFilterEligibility(e.target.value)}
-                style={{ fontWeight: 600, color: "#1e293b" }}
+                style={{ height: "42px", fontSize: "13px", padding: "0 12px", fontWeight: 600, color: "#1e293b" }}
               >
-                <option value="all">Filter: All Eligibility</option>
-                <option value="eligible">✓ Eligible Only</option>
-                <option value="needs_review">⚠ Needs Review</option>
-                <option value="not_eligible">✕ Ineligible Only</option>
+                <option value="all">Eligibility: All Drives</option>
+                <option value="eligible">Eligible Only</option>
+                <option value="needs_review">Needs Review</option>
+                <option value="not_eligible">Ineligible Only</option>
               </select>
             </div>
           </div>
 
           {/* Opportunities Grid */}
           {filteredOpportunities.length === 0 ? (
-            <div className="panel" style={{ textAlign: "center", padding: "60px 20px" }}>
-              <Briefcase size={44} style={{ color: "#cbd5e1", margin: "0 auto 12px" }} />
-              <h3 style={{ margin: "0 0 6px", color: "#334155" }}>No Opportunities Found</h3>
+            <div
+              style={{
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                borderRadius: "16px",
+                textAlign: "center",
+                padding: "60px 24px",
+              }}
+            >
+              <Briefcase size={42} style={{ color: "#cbd5e1", margin: "0 auto 12px" }} />
+              <h3 style={{ margin: "0 0 6px", color: "#1e293b", fontSize: "17px" }}>No Opportunities Found</h3>
               <p style={{ margin: 0, color: "#64748b", fontSize: "14px" }}>
                 Try adjusting your search criteria or eligibility filter to see more active recruitment drives.
               </p>
@@ -839,75 +964,88 @@ export default function CareerStudentView({
                 return (
                   <div
                     key={opp.id}
-                    className="panel"
                     style={{
+                      background: "#ffffff",
+                      border: "1px solid #e2e8f0",
+                      borderRadius: "16px",
+                      padding: "22px 24px",
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "space-between",
-                      transition: "transform 0.15s ease, box-shadow 0.15s ease",
-                      border: existingApp
-                        ? "1px solid #bfdbfe"
-                        : isEligible
-                        ? "1px solid #bbf7d0"
-                        : isNeedsReview
-                        ? "1px solid #fde68a"
-                        : "1px solid #fecaca",
-                      position: "relative",
-                      margin: 0,
+                      boxShadow: "0 1px 4px rgba(15, 23, 42, 0.04)",
+                      transition: "box-shadow 0.15s ease",
                     }}
                   >
                     <div>
-                      {/* Header */}
+                      {/* Card Header */}
                       <div
                         style={{
                           display: "flex",
                           justifyContent: "space-between",
                           alignItems: "flex-start",
                           gap: "12px",
-                          marginBottom: "12px",
+                          marginBottom: "14px",
                         }}
                       >
-                        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                          <div
-                            style={{
-                              width: "44px",
-                              height: "44px",
-                              borderRadius: "10px",
-                              background: "#f1f5f9",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              fontWeight: 800,
-                              color: "#475569",
-                              fontSize: "16px",
-                              border: "1px solid #e2e8f0",
-                            }}
-                          >
-                            {opp.company_name.slice(0, 2).toUpperCase()}
-                          </div>
+                        <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+                          {opp.company_logo_url ? (
+                            <img
+                              src={opp.company_logo_url}
+                              alt={opp.company_name}
+                              style={{
+                                width: "44px",
+                                height: "44px",
+                                borderRadius: "10px",
+                                objectFit: "cover",
+                                border: "1px solid #e2e8f0",
+                                flexShrink: 0,
+                              }}
+                            />
+                          ) : (
+                            <div
+                              style={{
+                                width: "44px",
+                                height: "44px",
+                                borderRadius: "10px",
+                                background: "#f1f5f9",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                fontWeight: 800,
+                                color: "#334155",
+                                fontSize: "15px",
+                                border: "1px solid #e2e8f0",
+                                flexShrink: 0,
+                              }}
+                            >
+                              {opp.company_name.slice(0, 2).toUpperCase()}
+                            </div>
+                          )}
                           <div>
-                            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
+                            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a", lineHeight: 1.3 }}>
                               {opp.title}
                             </h3>
-                            <div style={{ fontSize: "13px", color: "#64748b", fontWeight: 500 }}>
+                            <div style={{ fontSize: "13px", color: "#64748b", fontWeight: 500, marginTop: "2px" }}>
                               {opp.company_name}
                             </div>
                           </div>
                         </div>
 
-                        {/* Badges */}
+                        {/* Type Badge */}
                         <span
                           style={{
-                            padding: "4px 8px",
-                            borderRadius: "6px",
+                            padding: "4px 10px",
+                            borderRadius: "999px",
                             fontSize: "11px",
                             fontWeight: 700,
                             textTransform: "uppercase",
+                            letterSpacing: "0.03em",
+                            whiteSpace: "nowrap",
                             background:
                               opp.type === "internship"
                                 ? "#fef3c7"
                                 : opp.type === "full_time"
-                                ? "#dbeafe"
+                                ? "#eff6ff"
                                 : "#f3e8ff",
                             color:
                               opp.type === "internship"
@@ -926,33 +1064,33 @@ export default function CareerStudentView({
                         style={{
                           display: "flex",
                           flexWrap: "wrap",
-                          gap: "10px",
+                          gap: "12px",
                           fontSize: "12px",
-                          color: "#64748b",
-                          marginBottom: "12px",
+                          color: "#475569",
+                          marginBottom: "14px",
                         }}
                       >
-                        <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                          <MapPin size={14} />
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                          <MapPin size={14} color="#64748b" />
                           <span>
                             {opp.location} ({opp.workplace_type.replace("_", "-")})
                           </span>
                         </div>
                         {(opp.ctc || opp.stipend || opp.salary_range) && (
-                          <div style={{ display: "flex", alignItems: "center", gap: "4px", color: "#047857", fontWeight: 600 }}>
+                          <div style={{ display: "inline-flex", alignItems: "center", gap: "4px", color: "#15803d", fontWeight: 600 }}>
                             <DollarSign size={14} />
                             <span>{opp.ctc ? `CTC: ${opp.ctc}` : opp.stipend ? `Stipend: ${opp.stipend}` : opp.salary_range}</span>
                           </div>
                         )}
                         {opp.duration && (
-                          <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                            <Clock size={14} />
+                          <div style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                            <Clock size={14} color="#64748b" />
                             <span>{opp.duration}</span>
                           </div>
                         )}
-                        <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                          <Clock size={14} />
-                          <span>
+                        <div style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                          <Calendar size={14} color={daysRemaining <= 3 && daysRemaining >= 0 ? "#dc2626" : "#64748b"} />
+                          <span style={{ color: daysRemaining <= 3 && daysRemaining >= 0 ? "#dc2626" : "#475569", fontWeight: daysRemaining <= 3 ? 600 : 400 }}>
                             {daysRemaining > 0
                               ? `${daysRemaining} days left`
                               : daysRemaining === 0
@@ -964,14 +1102,25 @@ export default function CareerStudentView({
 
                       {/* Mandatory Skills */}
                       {opp.mandatory_skills && opp.mandatory_skills.length > 0 && (
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", marginBottom: "12px" }}>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "14px" }}>
                           {opp.mandatory_skills.slice(0, 4).map((s, idx) => (
-                            <span key={idx} style={{ fontSize: "11px", padding: "2px 8px", background: "#f1f5f9", borderRadius: "12px", color: "#334155", fontWeight: 600 }}>
+                            <span
+                              key={idx}
+                              style={{
+                                fontSize: "11px",
+                                padding: "3px 9px",
+                                background: "#f8fafc",
+                                border: "1px solid #e2e8f0",
+                                borderRadius: "6px",
+                                color: "#334155",
+                                fontWeight: 600,
+                              }}
+                            >
                               {s}
                             </span>
                           ))}
                           {opp.mandatory_skills.length > 4 && (
-                            <span style={{ fontSize: "11px", color: "#94a3b8", alignSelf: "center" }}>
+                            <span style={{ fontSize: "11px", color: "#64748b", alignSelf: "center", fontWeight: 500 }}>
                               +{opp.mandatory_skills.length - 4} more
                             </span>
                           )}
@@ -983,8 +1132,8 @@ export default function CareerStudentView({
                         style={{
                           fontSize: "13px",
                           color: "#475569",
-                          lineHeight: "1.5",
-                          margin: "0 0 14px",
+                          lineHeight: "1.55",
+                          margin: "0 0 16px",
                           display: "-webkit-box",
                           WebkitLineClamp: 2,
                           WebkitBoxOrient: "vertical",
@@ -997,13 +1146,13 @@ export default function CareerStudentView({
                       {/* Deterministic Eligibility Indicator */}
                       <div
                         style={{
-                          padding: "10px 12px",
+                          padding: "11px 14px",
                           borderRadius: "10px",
                           fontSize: "12px",
                           display: "flex",
                           flexDirection: "column",
-                          gap: "6px",
-                          marginBottom: "14px",
+                          gap: "5px",
+                          marginBottom: "16px",
                           background: existingApp
                             ? "#eff6ff"
                             : isEligible
@@ -1029,7 +1178,7 @@ export default function CareerStudentView({
                           }`,
                         }}
                       >
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: 700 }}>
                             {existingApp ? (
                               <>
@@ -1070,7 +1219,7 @@ export default function CareerStudentView({
                             Criteria Breakdown &rarr;
                           </button>
                         </div>
-                        <div style={{ fontSize: "11px", lineHeight: "1.4" }}>
+                        <div style={{ fontSize: "11px", lineHeight: "1.45", opacity: 0.9 }}>
                           {existingApp
                             ? `Submitted on ${new Date(existingApp.applied_at).toLocaleDateString()} • Stage: ${existingApp.status}`
                             : isEligible
@@ -1085,19 +1234,20 @@ export default function CareerStudentView({
                     {/* Card Footer Actions */}
                     <div
                       style={{
-                        paddingTop: "12px",
+                        paddingTop: "14px",
                         borderTop: "1px solid #f1f5f9",
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
+                        gap: "12px",
                       }}
                     >
                       <button
                         className="secondary-btn"
                         onClick={() => handleOpenApply(opp)}
-                        style={{ padding: "8px 14px", fontSize: "13px" }}
+                        style={{ padding: "8px 16px", fontSize: "13px" }}
                       >
-                        Details
+                        View Details
                       </button>
 
                       {existingApp ? (
@@ -1105,9 +1255,10 @@ export default function CareerStudentView({
                           className="secondary-btn"
                           onClick={() => setActiveTab("applications")}
                           style={{
-                            padding: "8px 14px",
+                            padding: "8px 16px",
                             fontSize: "13px",
-                            color: "#2563eb",
+                            color: "#1d4ed8",
+                            background: "#eff6ff",
                             fontWeight: 600,
                           }}
                         >
@@ -1121,11 +1272,9 @@ export default function CareerStudentView({
                           style={{
                             padding: "8px 18px",
                             fontSize: "13px",
-                            display: "flex",
+                            display: "inline-flex",
                             alignItems: "center",
                             gap: "6px",
-                            opacity: evaluation.canApply ? 1 : 0.6,
-                            cursor: evaluation.canApply ? "pointer" : "not-allowed",
                           }}
                         >
                           <Send size={14} />
@@ -1338,7 +1487,7 @@ export default function CareerStudentView({
                                 margin: "0 auto 6px",
                               }}
                             >
-                              {isDone ? "✓" : idx + 1}
+                              {isDone ? <Check size={13} strokeWidth={3} /> : idx + 1}
                             </div>
                             <div
                               style={{
